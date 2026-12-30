@@ -50,8 +50,8 @@ document.addEventListener("keydown", event => {
 showPage(0);
 
 // SUPABASE CONNECTION
-const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://hyrwihqdvrycpvozlyjc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_8MvVKIWeFTqqCMqWjR6yag_Fv5XnTui";
 
 const replyDB = window.supabase.createClient(
   SUPABASE_URL,
