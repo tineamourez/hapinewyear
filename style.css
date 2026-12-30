@@ -1,0 +1,730 @@
+
+/* ==========================================
+   WHILE THE INK IS STILL WET
+   VINTAGE PARCHMENT EDITION
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --ink: #39291f;
+    --muted: #80664e;
+    --paper: #f0e2c7;
+    --paper-light: #f7edda;
+    --gold: #a98552;
+    --dark: #493326;
+}
+
+/* ==========================================
+   MAIN BACKGROUND
+========================================== */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+
+    background-color: #8b7050;
+    background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(255, 237, 195, 0.28), transparent 40%),
+        radial-gradient(ellipse at 80% 75%, rgba(66, 39, 20, 0.22), transparent 45%),
+        repeating-linear-gradient(0deg, rgba(80, 54, 30, 0.045) 0px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(80, 54, 30, 0.035) 0px, transparent 1px, transparent 4px);
+}
+
+/* ==========================================
+   MAIN LIBRARY
+========================================== */
+
+.library {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.topline {
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    justify-content: space-between;
+    color: #f0dfc2;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.library-footer {
+    color: #ead5b3;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* ==========================================
+   ANTIQUE BOOK
+========================================== */
+
+.book-shell {
+    width: 100%;
+    max-width: 850px;
+    perspective: 1500px;
+}
+
+.book {
+    position: relative;
+    width: 100%;
+    min-height: 650px;
+    overflow: hidden;
+    border: 1px solid rgba(139, 104, 62, 0.65);
+
+    background-color: var(--paper);
+
+    box-shadow:
+        0 25px 70px rgba(35, 21, 12, 0.42),
+        0 0 0 5px rgba(177, 138, 82, 0.18),
+        inset 0 0 35px rgba(110, 75, 39, 0.08);
+}
+
+/* ==========================================
+   REALISTIC-LOOKING PARCHMENT TEXTURE
+========================================== */
+
+.page,
+.paper,
+.cover-page {
+    background-color: var(--paper);
+
+    background-image:
+        radial-gradient(ellipse at 10% 15%, rgba(151, 110, 62, 0.12), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(130, 91, 48, 0.11), transparent 40%),
+        radial-gradient(ellipse at 50% 50%, rgba(255, 249, 231, 0.35), transparent 75%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(111, 79, 44, 0.035) 0px,
+            transparent 1px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            rgba(111, 79, 44, 0.025) 0px,
+            transparent 1px,
+            transparent 5px
+        );
+
+    box-shadow: inset 0 0 45px rgba(108, 75, 40, 0.07);
+}
+
+/* ==========================================
+   PAGE VISIBILITY
+========================================== */
+
+.page {
+    display: none;
+    width: 100%;
+    min-height: 650px;
+    animation: pageAppear 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   COVER
+========================================== */
+
+.cover-page {
+    background-color: #ead8b8;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(255, 248, 224, 0.6), transparent 45%),
+        radial-gradient(ellipse at 85% 80%, rgba(135, 94, 52, 0.13), transparent 45%),
+        repeating-linear-gradient(0deg, rgba(111, 79, 44, 0.035) 0px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(111, 79, 44, 0.025) 0px, transparent 1px, transparent 5px);
+}
+
+.cover {
+    position: relative;
+    min-height: 650px;
+    padding: 65px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.cover::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(145, 103, 58, 0.55);
+    pointer-events: none;
+}
+
+.cover::after {
+    content: "";
+    position: absolute;
+    inset: 29px;
+    border: 1px solid rgba(145, 103, 58, 0.22);
+    pointer-events: none;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--muted);
+}
+
+.cover h1 {
+    font-family: "IM Fell English", serif;
+    font-size: clamp(48px, 8vw, 78px);
+    line-height: 0.95;
+    font-weight: 400;
+    margin: 15px 0;
+    color: #493326;
+}
+
+.cover-footer {
+    max-width: 350px;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 25px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* ==========================================
+   MUSIC PLAYER
+========================================== */
+
+.music-player {
+    width: 100%;
+    max-width: 380px;
+    margin: 30px 0;
+    padding: 15px;
+    border-top: 1px solid rgba(169, 133, 82, 0.55);
+    border-bottom: 1px solid rgba(169, 133, 82, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.music-note {
+    font-size: 25px;
+    color: var(--gold);
+}
+
+.music-player strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.music-player small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.music-player audio {
+    width: 100%;
+    height: 35px;
+    accent-color: var(--gold);
+}
+
+/* ==========================================
+   OPEN LETTER BUTTON
+========================================== */
+
+button {
+    font-family: inherit;
+}
+
+.open-letter {
+    padding: 13px 28px;
+    margin-top: 15px;
+    border: 1px solid var(--gold);
+    background: var(--dark);
+    color: var(--paper-light);
+    font-size: 10px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.open-letter:hover {
+    background: #352319;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   LETTER PAGES
+========================================== */
+
+.paper {
+    position: relative;
+    min-height: 650px;
+    padding: 65px 75px;
+}
+
+.paper::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(169, 133, 82, 0.23);
+    pointer-events: none;
+}
+
+.page-number {
+    position: absolute;
+    top: 28px;
+    right: 40px;
+    font-family: "IM Fell English", serif;
+    font-size: 17px;
+    color: var(--gold);
+}
+
+.date {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.paper h2 {
+    font-family: "IM Fell English", serif;
+    font-size: 32px;
+    font-weight: 400;
+    color: #493326;
+    margin-bottom: 25px;
+}
+
+/* FULLY JUSTIFIED TEXT */
+
+.paper p:not(.date):not(.page-number):not(.signature):not(.endnote):not(.reply-intro):not(.reply-footer) {
+    font-size: 18px;
+    line-height: 1.8;
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    hyphens: auto;
+    margin: 0 0 20px;
+    text-indent: 30px;
+}
+
+.paper .signature {
+    font-family: "IM Fell English", serif;
+    font-size: 20px;
+    line-height: 1.7;
+    text-align: right;
+    margin-top: 38px;
+    color: #604936;
+}
+
+.paper blockquote {
+    margin: 32px 15px;
+    padding: 15px 22px;
+    border-left: 2px solid var(--gold);
+    font-family: "IM Fell English", serif;
+    font-size: 23px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #806b59;
+}
+
+.final-paper {
+    padding-top: 55px;
+}
+
+.final-paper h2 {
+    text-align: center;
+}
+
+.endnote {
+    margin-top: 25px;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* ==========================================
+   HIGHLIGHTED WORDS
+========================================== */
+
+.highlight {
+    color: #805a36;
+    font-family: "IM Fell English", serif;
+    font-style: italic;
+    font-weight: 600;
+    background: linear-gradient(
+        transparent 65%,
+        rgba(177, 138, 82, 0.22) 65%
+    );
+    padding: 0 2px;
+}
+
+/* ==========================================
+   PAGE V: REPLY
+========================================== */
+
+.reply-paper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px 70px;
+}
+
+.reply-paper h2 {
+    font-family: "IM Fell English", serif;
+    font-size: 35px;
+    font-weight: 400;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.reply-intro {
+    max-width: 450px;
+    margin: 0 auto 30px !important;
+    font-size: 17px;
+    line-height: 1.8;
+    text-align: center !important;
+    text-indent: 0 !important;
+    color: var(--muted);
+}
+
+.reply-box {
+    border: 1px solid rgba(169, 133, 82, 0.55);
+    background-color: rgba(255, 249, 233, 0.35);
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 34px,
+            rgba(139, 105, 68, 0.2) 35px
+        );
+    padding: 22px;
+    margin: 10px 0 25px;
+    box-shadow: 2px 5px 15px rgba(60, 40, 31, 0.07);
+}
+
+.reply-box label {
+    display: block;
+    font-family: "IM Fell English", serif;
+    font-size: 19px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.reply-box textarea {
+    display: block;
+    width: 100%;
+    min-height: 200px;
+    padding: 10px;
+    border: none;
+    border-top: 1px solid rgba(169, 133, 82, 0.4);
+    background: transparent;
+    outline: none;
+    resize: vertical;
+    color: var(--ink);
+    font-family: "IM Fell English", serif;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+.reply-box textarea::placeholder {
+    color: #a18b73;
+    font-style: italic;
+}
+
+.reply-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.navigation {
+    width: 100%;
+    max-width: 850px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    color: #f0dfc2;
+}
+
+.navigation button {
+    padding: 10px 16px;
+    border: 1px solid rgba(230, 210, 179, 0.45);
+    background: transparent;
+    color: #f0dfc2;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.navigation button:hover:not(:disabled) {
+    background: rgba(230, 210, 179, 0.12);
+}
+
+.navigation button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#pageIndicator {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #f0dfc2;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 600px) {
+
+    .library {
+        padding: 22px 12px;
+    }
+
+    .topline {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .book,
+    .page {
+        min-height: 600px;
+    }
+
+    .cover {
+        min-height: 600px;
+        padding: 45px 22px;
+    }
+
+    .cover::before {
+        inset: 13px;
+    }
+
+    .cover::after {
+        inset: 19px;
+    }
+
+    .cover h1 {
+        font-size: clamp(44px, 12vw, 62px);
+    }
+
+    .paper {
+        min-height: 600px;
+        padding: 60px 30px;
+    }
+
+    .paper::before {
+        inset: 10px;
+    }
+
+    .page-number {
+        top: 22px;
+        right: 25px;
+    }
+
+    .paper h2 {
+        font-size: 27px;
+    }
+
+    .paper p:not(.date):not(.page-number):not(.signature):not(.endnote):not(.reply-intro):not(.reply-footer) {
+        font-size: 16px;
+        line-height: 1.75;
+        margin-bottom: 17px;
+    }
+
+    .paper blockquote {
+        font-size: 19px;
+        margin: 25px 5px;
+    }
+
+    .reply-paper {
+        padding: 50px 25px;
+    }
+
+    .reply-paper h2 {
+        font-size: 29px;
+    }
+
+    .reply-intro {
+        font-size: 15px;
+    }
+
+    .reply-box {
+        padding: 15px;
+    }
+
+    .reply-box textarea {
+        min-height: 180px;
+        font-size: 16px;
+    }
+
+    .navigation button {
+        padding: 9px 10px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    #pageIndicator {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+#page5 {
+    display: none;
+    padding: 55px 65px;
+    min-height: 650px;
+}
+
+#page5.active {
+    display: block;
+}
+
+#page5 .reply-paper {
+    display: block;
+    min-height: 530px;
+    padding: 55px 65px;
+    background-color: var(--paper);
+    background-image:
+        radial-gradient(ellipse at 10% 15%, rgba(151, 110, 62, 0.12), transparent 38%),
+        radial-gradient(ellipse at 90% 85%, rgba(130, 91, 48, 0.11), transparent 40%),
+        repeating-linear-gradient(0deg, rgba(111, 79, 44, 0.035) 0px, transparent 1px, transparent 4px);
+    box-shadow: inset 0 0 45px rgba(108, 75, 40, 0.07);
+    border: 1px solid rgba(120, 85, 48, 0.25);
+}
+
+/* PAGE V: REPLY LETTER */
+
+.reply-paper {
+    min-height: 550px;
+}
+
+.reply-intro {
+    text-align: center;
+    text-indent: 0 !important;
+    font-style: italic;
+    margin: 25px auto 35px !important;
+    max-width: 500px;
+}
+
+.reply-field {
+    margin: 25px 0;
+}
+
+.reply-field label {
+    display: block;
+    font-family: "IM Fell English", serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.reply-field input,
+.reply-field textarea {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid rgba(108, 75, 40, 0.45);
+    border-radius: 0;
+    background: rgba(255, 249, 231, 0.25);
+    color: var(--ink);
+    padding: 13px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 18px;
+    outline: none;
+}
+
+.reply-field textarea {
+    min-height: 190px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.reply-field input:focus,
+.reply-field textarea:focus {
+    border-bottom: 1px solid var(--gold);
+    background: rgba(255, 249, 231, 0.4);
+}
+
+.reply-field input::placeholder,
+.reply-field textarea::placeholder {
+    color: rgba(80, 60, 42, 0.55);
+    font-style: italic;
+}
+
+#sendReply {
+    display: block;
+    margin: 30px auto;
+    padding: 13px 25px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--ink);
+    font-family: "IM Fell English", serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#sendReply:hover {
+    background: var(--dark);
+    color: var(--paper-light);
+}
+
+#sendReply:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#replyStatus {
+    text-align: center;
+    font-style: italic;
+    font-size: 16px;
+    text-indent: 0;
+}
+
+.reply-footer {
+    margin-top: 35px;
+    text-align: center;
+}
