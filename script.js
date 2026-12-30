@@ -51,7 +51,7 @@ showPage(0);
 
 // SUPABASE CONNECTION
 const SUPABASE_URL = "https://hyrwihqdvrycpvozlyjc.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_8MvVKIWeFTqqCMqWjR6yag_Fv5XnTui";
+const SUPABASE_ANON_KEY = "[HIDDEN]";
 
 const replyDB = window.supabase.createClient(
   SUPABASE_URL,
